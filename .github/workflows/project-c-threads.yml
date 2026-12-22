@@ -1,0 +1,25 @@
+name: Project C Threads organic
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'project-c/threads.json'
+permissions:
+  contents: read
+concurrency:
+  group: project-c-threads-organic
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'Nexccess/nexccess-sns' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and publish one organic post
+        env:
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+        run: python3 scripts/project-c-threads.py
