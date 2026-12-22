@@ -1,0 +1,26 @@
+name: Project C Hatena organic
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'project-c/hatena.json'
+permissions:
+  contents: read
+concurrency:
+  group: project-c-hatena-organic
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'Nexccess/nexccess-sns' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and publish one organic article
+        env:
+          HATENA_ID: ${{ secrets.HATENA_ID }}
+          HATENA_BLOG: ${{ secrets.HATENA_BLOG }}
+          HATENA_API_KEY: ${{ secrets.HATENA_API_KEY }}
+        run: python3 scripts/project-c-hatena.py
