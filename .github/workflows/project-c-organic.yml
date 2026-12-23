@@ -2,10 +2,6 @@ name: Project C scheduled organic and health
 on:
   schedule:
     - cron: '35 23 * * *'
-  push:
-    branches: [main]
-    paths:
-      - 'project-c/organic-queue.json'
 permissions:
   contents: read
   actions: read
