@@ -1,0 +1,44 @@
+name: Project C scheduled organic and health
+on:
+  schedule:
+    - cron: '35 23 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'project-c/organic-queue.json'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: project-c-scheduled-organic
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'Nexccess/nexccess-sns' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile publishing scripts
+        run: python3 -m py_compile scripts/project-c-organic.py scripts/project-c-facebook.py scripts/project-c-hatena.py
+      - name: Execute one dated organic publication
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          HATENA_ID: ${{ secrets.HATENA_ID }}
+          HATENA_BLOG: ${{ secrets.HATENA_BLOG }}
+          HATENA_API_KEY: ${{ secrets.HATENA_API_KEY }}
+        run: python3 scripts/project-c-organic.py
+  health:
+    if: github.repository == 'Nexccess/nexccess-sns' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check all six public LPs and SEO endpoints
+        run: python3 scripts/project-c-organic.py --health
