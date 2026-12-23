@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "date": "2026-12-23",
+      "channel": "facebook",
+      "payload": {
+        "text": "社長が営業・経理・人員配置・経営判断を兼ねている会社では、外部支援に何を任せるかを明確にすることが重要です。相談前に、止まっている課題、社内体制、優先順位、期待する成果、依頼範囲の5項目を整理しましょう。経営PathFlowで、外部経営顧問への相談の進め方をまとめました。",
+        "source_url": "https://keiei.pathflow.org/column/external-management-advisor.html"
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "channel": "hatena",
+      "payload": {
+        "title": "社長の判断待ちを減らすために、まず決めたい業務分担",
+        "body": "見積や顧客対応のたびに社長の判断を待つ状態では、経営者が本来取り組むべき仕事の時間を確保しにくくなります。\n\nまず直近1週間の業務を一覧にし、経営判断、承認、定型処理に分けます。次に優先する業務を一つ選び、担当者と代替担当者、判断基準、例外時の連絡先を決めて試験運用しましょう。\n\n判断待ちの件数や対応時間を記録して、運用を修正します。経営PathFlowでは、30日間の改善手順を整理しています。",
+        "source_url": "https://keiei.pathflow.org/column/management-delegation-checklist.html"
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "channel": "facebook",
+      "payload": {
+        "text": "社長が不在になると見積や顧客対応が止まる。そんな場合は、社長しかできない判断と定型処理を分けることから始めてみませんか。担当者・判断基準・手順・情報共有・例外対応の5項目を確認するチェックリストです。",
+        "source_url": "https://keiei.pathflow.org/column/management-delegation-checklist.html"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "channel": "hatena",
+      "payload": {
+        "title": "外部経営顧問に相談する前に決めておきたいこと",
+        "body": "社内で対応できない経営課題があるとき、外部支援を活用する選択肢があります。ただし、助言を受けたいのか、改善計画の作成や実行管理まで一緒に進めたいのかによって、必要な支援は異なります。\n\n相談前に、現在の課題、担当者、優先順位、成果物、依頼範囲を整理すると、支援内容を具体的に検討しやすくなります。\n\n契約前には業務範囲、報酬、報告方法、機密情報の管理なども確認しましょう。経営PathFlowで詳しく解説しています。",
+        "source_url": "https://keiei.pathflow.org/column/external-management-advisor.html"
+      }
+    }
+  ]
+}
