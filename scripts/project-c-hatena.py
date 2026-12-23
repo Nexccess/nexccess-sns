@@ -88,16 +88,18 @@ def main():
     public_links = [e.attrib.get("href", "") for e in reply.findall("a:link", NS) if e.attrib.get("rel") == "alternate"]
     if len(public_links) != 1 or urllib.parse.urlparse(public_links[0]).scheme != "https":
         print("POST response received; public URL not confirmed. Do not blindly retry.")
-        return
+        sys.exit(1)
     print("PUBLISHED_URL:", public_links[0])
     try:
         public_html = call(public_links[0]).decode("utf-8", errors="replace")
         if parsed.path not in public_html:
             print("PUBLIC_PAGE_UNVERIFIED")
+            sys.exit(1)
         else:
             print("PUBLIC_PAGE_VERIFIED")
     except Exception:
         print("PUBLIC_PAGE_UNVERIFIED")
+        sys.exit(1)
 
 if __name__ == "__main__":
     try:
