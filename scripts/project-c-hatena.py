@@ -38,7 +38,7 @@ def main():
     if len(title) > 100 or len(body) > 5000:
         raise ValueError("Article length invalid")
     parsed = urllib.parse.urlsplit(source)
-    if (parsed.scheme, parsed.netloc) != ("https", "keiei.pathflow.org") or not re.fullmatch(r"/column/[a-z0-9-]+\.html", parsed.path) or parsed.query or parsed.fragment:
+    if ((parsed.scheme, parsed.netloc) != ("https", "keiei.pathflow.org") or not re.fullmatch(r"/column/[a-z0-9-]+\.html", parsed.path) or parsed.query or parsed.fragment) and source != "https://shigyo.pathflow.org/column/initial-consultation-checklist.html":
         raise ValueError("Only verified management columns allowed")
     # Confirm the source exists before sending anything to the blog.
     page = call(source).decode("utf-8")
@@ -81,7 +81,7 @@ def main():
     utm = source + "?utm_source=hatena&utm_medium=organic_social&utm_campaign=project_c"
     entry = ET.Element(f"{{{ATOM}}}entry")
     ET.SubElement(entry, f"{{{ATOM}}}title").text = title
-    ET.SubElement(entry, f"{{{ATOM}}}content", {"type": "text/x-markdown"}).text = body + "\n\n[経営PathFlowで詳しい手順を読む](" + utm + ")"
+    ET.SubElement(entry, f"{{{ATOM}}}content", {"type": "text/x-markdown"}).text = body + "\n\n[" + ("士業PathFlowのチェックリストを見る" if parsed.netloc == "shigyo.pathflow.org" else "経営PathFlowで詳しい手順を読む") + "](" + utm + ")"
     control = ET.SubElement(entry, f"{{{APP}}}control")
     ET.SubElement(control, f"{{{APP}}}draft").text = "no"
     reply = ET.fromstring(call(endpoint, "POST", auth, ET.tostring(entry, encoding="utf-8", xml_declaration=True)))
