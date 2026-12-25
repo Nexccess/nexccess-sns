@@ -56,9 +56,9 @@ def checked_queue():
         if not all(isinstance(x,str) and x.strip() for x in payload.values()):
             raise ValueError("Invalid content")
         u = urllib.parse.urlsplit(payload["source_url"])
-        if (u.scheme,u.netloc) != ("https","keiei.pathflow.org") or not re.fullmatch(r"/column/[a-z0-9-]+\.html",u.path) or u.query or u.fragment:
+        if ((u.scheme,u.netloc) != ("https","keiei.pathflow.org") or not re.fullmatch(r"/column/[a-z0-9-]+\.html",u.path) or u.query or u.fragment) and payload["source_url"] != "https://shigyo.pathflow.org/column/initial-consultation-checklist.html":
             raise ValueError("Unapproved source")
-        key = (channel,u.path)
+        key = (channel,u.netloc,u.path)
         if key in keys:
             raise ValueError("Repeated source per channel")
         keys.add(key)
