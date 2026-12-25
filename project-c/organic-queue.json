@@ -51,6 +51,23 @@
         "body": "少人数の受託・制作会社で、案件ごとの作業時間が把握しづらいときは、当初見積と実績だけでなく、残作業の見込み時間を記録してみてください。\n\n確認するのは、完了見込み時間、追加依頼と手直し、判断待ち、今週の対応担当者・次回の確認日です。残作業が分からない場合はゼロではなく未確認と記録します。\n\n経営PathFlowでは、架空の数値例と、印刷して会議で使える無料チェックシートを公開しています。",
         "source_url": "https://keiei.pathflow.org/column/project-hours-checklist.html"
       }
+    },
+    {
+      "date": "2026-12-29",
+      "channel": "facebook",
+      "payload": {
+        "text": "少人数の士業事務所で、問い合わせの確認と日程調整に時間がかかっていませんか。受付日時、相談の概要、未確認事項、担当者、次の連絡日を整理するだけでも、引継ぎの状況が分かりやすくなります。士業PathFlowに無料の事前ヒアリング用チェックリストを掲載しました。",
+        "source_url": "https://shigyo.pathflow.org/column/initial-consultation-checklist.html"
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "channel": "hatena",
+      "payload": {
+        "title": "士業事務所の初回相談前に、受付と面談準備を整理する方法",
+        "body": "問い合わせが電話・メール・フォームに分散していると、担当者への引継ぎや次の連絡日の確認に手間がかかります。\n\nまず受付記録をそろえ、相談概要・希望時期・担当者・次の対応期限を確認してみましょう。機密資料は事務所で定めた安全な経路から受け取るようにし、専門判断が必要な内容は担当の専門家に引き継ぎます。\n\n士業PathFlowでは、受付から面談までの手順と印刷用の無料チェックリストを紹介しています。",
+        "source_url": "https://shigyo.pathflow.org/column/initial-consultation-checklist.html"
+      }
     }
   ]
 }
