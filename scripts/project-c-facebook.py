@@ -41,7 +41,7 @@ def main():
     if not isinstance(body, str) or not body.strip() or not isinstance(source, str):
         raise ValueError("Invalid content")
     parsed = urllib.parse.urlsplit(source)
-    if (parsed.scheme, parsed.netloc) != ("https", "keiei.pathflow.org") or not re.fullmatch(r"/column/[a-z0-9-]+\.html", parsed.path) or parsed.query or parsed.fragment:
+    if ((parsed.scheme, parsed.netloc) != ("https", "keiei.pathflow.org") or not re.fullmatch(r"/column/[a-z0-9-]+\.html", parsed.path) or parsed.query or parsed.fragment) and source != "https://shigyo.pathflow.org/column/initial-consultation-checklist.html":
         raise ValueError("Only existing management columns allowed")
     text = body.strip() + "\n\n" + source + "?utm_source=facebook&utm_medium=organic_social&utm_campaign=project_c"
     if len(text) > 1000:
